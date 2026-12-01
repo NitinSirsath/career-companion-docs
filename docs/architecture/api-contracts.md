@@ -184,11 +184,14 @@ Removed on 3 Nov 2026: `data`, `tips`, `aiTip`, `rightNow`, `rejectedAfter`, `we
 
 Schema: `src/contracts/alerts.ts` in the backend. An alert goes to every device of a user when NorthList makes a new step that needs them (an `ACTION_REQUIRED` or `FOLLOW_UP_REQUIRED` action), with the same checks as the Discord notification: one per step, never twice, none for a snoozed, archived, done or closed step. The message the service worker gets is `{ title, body, url, tag }`: the company, the step, the application's path and the action's id. Mail text is never sent.
 
+**Changed 1 Dec 2026 (owner decision):** an alert is now made per mail, once, when the AI first reads a mail that needs the user (rules in [MVP architecture](mvp-architecture.md), "Mail alerts"). The message is still `{ title, body, url, tag }`: the company (else the sender's name), the step, `/mails/<key>` and `mail-<key>`. The key is the conversation's: the thread id, or the mail id when there is none. When 3 or more conversations go out at once, one message instead: `NorthList`, "3 mails need you: …", `/mails?request=open` and `needs-action`.
+
 | Endpoint | What it does |
 |---|---|
 | `GET /api/alerts/key` | `{ available, publicKey }`: the public VAPID key a browser needs to turn alerts on, or `available: false` and `null` when the server has no alert keys. |
 | `POST /api/alerts/devices` | Turns alerts on for this device: `{ endpoint, keys: { p256dh, auth } }` as `PushSubscription.toJSON()` gives them. The same endpoint again updates its row, also for another user signed in on that device. Then sends the first alert to this device and answers `{ on: true, firstAlertSent }`. Errors: 409 `ALERTS_NOT_AVAILABLE` (no keys), 400 `ALERT_ENDPOINT_NOT_ALLOWED` (not https on a known push service: Google, Mozilla, Apple, Microsoft), 409 `ALERT_DEVICE_GONE` (the push service said the device is gone; nothing is kept). |
 | `POST /api/alerts/devices/off` | Turns alerts off for this device: `{ endpoint }`. Removes it only when it belongs to the signed-in user; always `{ on: false }`. |
+| `POST /api/alerts/devices/check` | Since 1 Dec 2026. Says whose device this is: `{ endpoint }`, as for off (`CheckAlertDeviceRequestSchema`). Answers `{ state }` (`CheckAlertDeviceResponseSchema`): `mine` (saved for the signed-in user), `other` (saved for another user: the server deletes that row and logs `alerts_device_moved_away`, with nothing that names the other user's endpoint) or `unknown` (not saved). The app sends it once each time it opens with a signed-in user and drops the browser's push address unless the answer is `mine`. |
 
 The request bodies hold the device's keys and are never logged; an endpoint is logged by its host only.
 
