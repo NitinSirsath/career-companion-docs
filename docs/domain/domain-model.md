@@ -493,7 +493,7 @@ Manual status correction therefore does not require AIProcessingResult.
 - Raw email bodies should not be persisted unless a concrete MVP requirement requires them.
 - Email text shown on the Mails page is fetched from Gmail when the user opens the mail. It is never stored, cached or logged.
 - Of the user's own sent mail only `OutgoingEmail` is kept: IDs, the sent time and whether the AI read it. Its text goes to the user's AI once when the conversation has an open ask, and is not kept (2026-10-25).
-- An AI reply draft is shown to the user and never stored.
+- An AI reply draft, or a reply the AI improved, is shown to the user and never stored.
 - Raw AI model responses must never be persisted in AIProcessingResult.
 - `summary` must remain a brief factual derivative, not a copy of the email body.
 - `extractedData` contains validated structured extraction only and must not become a second email/domain store.
