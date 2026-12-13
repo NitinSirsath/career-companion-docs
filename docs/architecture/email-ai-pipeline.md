@@ -89,7 +89,7 @@ Statuses saved before the 2026-11-27 rule: `request-upkeep-job` (hourly, and onc
   - `FREE_AI_ENABLED`: `false` stops it for everyone.
   - `AI_FREE_DAILY_CALL_LIMIT`: calls per free AI user per day, default 250.
   - `AI_EMAIL_WORKER_CONCURRENCY`: mails read at once, for all users together, 1 to 3, default 3 (picked by the load test of 24 Oct 2026).
-  - One pause per model is shared by its users (`free_ai_pauses`). A credit, key or model problem is tried again every hour and told to the owner once on Discord.
+  - One pause per model is shared by its users (`free_ai_pauses`). A credit, key or model problem is tried again every 10 minutes and told to the owner once on Discord; the owner can also try it again at once, or switch the free AI off, on the Admin page (2026-12-13).
 - **Keeping the server awake:** sync runs every hour (owner decision, 2026-10-24). On Render's free plan the server sleeps after 15 minutes without requests, and then no sync and no AI reading runs, so an outside check calls `/health` every 10 minutes.
 - **Provider-neutral contracts:** \`classification/v2\`, \`extraction/v2\` and \`relevance-batch/v1\` (prompt, Zod schema, role, input bounds) are owned by Career Companion. Each adapter derives its schema dialect from Zod. Every result is validated with the same Zod schema.
 - **Access resolution:**
