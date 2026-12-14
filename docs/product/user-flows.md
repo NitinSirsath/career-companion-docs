@@ -537,7 +537,7 @@ No label on this page uses an internal pipeline word such as "unmatched" or "pro
 
 - Gmail is not connected, or access ended: the page says so and links to Gmail Sync. The job panel still shows.
 - The mail is no longer in Gmail, or Gmail cannot be reached: the page says so and offers to try again.
-- A reply sent in Gmail shows in the conversation at once, and as **Replied** on the action after the next sync.
+- A reply sent in Gmail shows in the conversation at once, and as **Replied** on the action as soon as the mail is opened in the app (since 14 Dec 2026), or after the next sync.
 
 ---
 
