@@ -567,22 +567,29 @@ No label on this page uses an internal pipeline word such as "unmatched" or "pro
 
 **User intent:** See how full the beta is, who uses the app and what is broken, and suspend or resume an account.
 
+**Four tabs** (owner, 2026-12-18; approved local mock `MOCKS/admin-1218/`): the page has **Overview**, **Accounts**, **Lists** and **Messages**, on laptops as underlined words and on phones as a switch under the title. Overview opens first and carries the number of things that need a look. The open tab, the account filter and the open account are in the address (`/admin?tab=accounts&filter=look&account=<id>`), so Back and a reload keep the place.
+
+- **Overview:** Needs a look, the beta's four numbers, AI calls per day, the five newest accounts, and at the side the Free AI panel (state, waiting mails, money, Try free AI now, Turn off) and a shortcut to Messages. A row about accounts has **Show accounts**, which opens the Accounts tab with only those that need a look.
+- **Accounts:** search by name or email, and the filters All, Needs a look, Suspended and Test, each with its count. A row opens the account at the side (laptops) or on its own page (phones): its state in one line, every fact, **Read waiting mails now**, **Message** and **Suspend…** or **Resume**. The table has no buttons of its own.
+- **Lists:** Release invites (step 8).
+- **Messages:** write a message with a preview of how users will see it, and the last 10 sent (step 7).
+
 **Main flow:**
 
-1. The top shows the real accounts against the beta limit, Gmail connected, new this week and AI calls today.
+1. The top of Overview shows the real accounts against the beta limit, Gmail connected, new this week and AI calls today.
 2. "Needs a look" lists only what needs the owner now: resume requests (with their text and a Resume button), paused free AI models, free AI money running low, failing Gmail syncs, mails the AI could not read, own-key problems and daily limits reached. With none, it says "All good".
 3. "Accounts" lists every account, newest first, 25 at a time, with sign-up, last active, Gmail, AI, mails checked in 30 days and applications. Test accounts have a grey tag and do not count toward the beta.
 4. "AI use" shows AI calls per day for 14 days and the free AI money: spent today and this month, and left under the key's credit limit.
-5. **Suspend:** the owner presses Suspend on an account, writes why (required; the user sees it) and confirms. The row shows "Suspended" and a Resume button.
-6. **Resume:** the owner presses Resume on the row or on the resume request. Everything starts again as before.
+5. **Suspend:** the owner opens an account, presses **Suspend…**, writes why (required; the user sees it) and confirms. The row shows "Suspended"; the open account has a Resume button.
+6. **Resume:** the owner presses Resume on the open account or on the resume request. Everything starts again as before.
 7. **Messages:** the owner writes a short message to everyone or one account, optionally also as a push alert, and presses Send. The last 10 sent are listed, each with Remove (UF-20).
-8. **Release invites** (22 Nov 2026): under Accounts, everyone who asked for an invite while the beta was full (UF-21): email, where they heard about NorthList, date; newest first, 10 then Show all. **Copy emails** copies every email, one per line, for the release mail. On phones the same rows sit under Accounts.
+8. **Release invites** (22 Nov 2026): on the Lists tab, everyone who asked for an invite while the beta was full (UF-21): email, where they heard about NorthList, date; newest first, 10 then Show all. **Copy emails** copies every email, one per line, for the release mail. On phones the same rows are on the Lists tab, with Copy emails at the top.
 
-**On phones** (owner, 2026-11-18; approved local mock `PHONE-LINEAR-mock/`, screens 13 to 15): the page shows the four numbers in one line, then Needs a look, Accounts, Free AI money and Messages as plain rows.
+**On phones** (owner, 2026-11-18; approved local mock `PHONE-LINEAR-mock/`, screens 13 to 15): the Overview tab shows the four numbers in one line, then Needs a look, the free AI with its money and AI calls per day, all as plain rows. Accounts, Lists and Messages are their own tabs (2026-12-18).
 
-- **An account** opens its own page (`/admin/accounts/<id>`): the name, a grey line with sign-up and last active, and its facts as pills (Gmail, AI, limits, mails, applications). "···" › **Suspend…** opens a sheet where the reason is required; a suspended account has Resume instead.
-- **Free AI money** opens its own page (`/admin/money`): today, this month and what is left, and AI calls per day. On laptops it stays on the Admin page.
-- **Message to everyone** sits in the bottom bar and opens **Write a message**, a tall sheet: To as a pill (everyone or one account), the text, the alert switch (off), Send, and the last sent messages with Remove.
+- **An account** opens its own page (`/admin/accounts/<id>`): the name, a grey line with sign-up and last active, and its facts as pills (Gmail, AI, limits, mails, applications). Under them are rows: **Message this account**, and **Suspend…** in red, which opens a sheet where the reason is required; a suspended account has Resume instead.
+- **Free AI money** (today, this month, what is left) and AI calls per day are on the Overview tab. The old address `/admin/money` opens the Admin page.
+- **Message to everyone** sits in the bottom bar of the Messages tab only and opens **Write a message**, a tall sheet: To as a pill (everyone or one account), the text, the alert switch (off) and Send. The last sent messages, each with Remove, are on the tab behind it.
 
 **Rules:**
 
