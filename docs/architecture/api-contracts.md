@@ -220,6 +220,10 @@ The profile (`GET /api/auth/me`, and the sign-in answers) carries `admin` and `s
 
 Schema: `src/contracts/invites.ts` in the backend. `POST /api/invites` needs no sign-in: `{ email, source, otherSource? }`, `source` one of `FRIEND`, `LINKEDIN`, `X`, `YOUTUBE`, `SEARCH`, `OTHER`; `otherSource` (1 to 100 characters) is needed with `OTHER` and refused otherwise. It answers 200 `{ saved: true }`, also when the email already asked (the first request is kept). 400 `VALIDATION_ERROR` for a wrong body; 429 `TOO_MANY_REQUESTS` past 5 a minute or 20 a day from one network address; 503 `INVITE_LIST_FULL` once 5,000 requests are stored. `GET /api/admin/invites` (admins only, 404 for anyone else) answers `{ invites: [{ email, source, otherSource, createdAt }] }`, newest first.
 
+## Core list (18 Dec 2026)
+
+Schema: `src/contracts/coreList.ts` in the backend. Early users join the owner's core list with one button in the steps before Google's Gmail screen; the owner then writes to them himself, and the app sends them nothing. Both paths need a sign-in (401 `UNAUTHENTICATED` without) and act only on the signed-in account. `GET /api/core-list` answers `{ member, since }`: `since` is when the account joined, `null` while it is not a member. `POST /api/core-list` with `{ member: true | false }` joins or leaves and answers the same shape; joining again keeps the first date, leaving again changes nothing; 400 `VALIDATION_ERROR` for any other body. `GET /api/admin/core-list` (admins only, 404 for anyone else) answers `{ members: [{ email, name, joinedAt }] }`, newest first, then by email. Stored as one nullable time on the account (`users.coreMemberAt`), so deleting the account removes it.
+
 ## Verification
 
 Cross-cutting contracts should be verified with focused automated tests where practical, especially:
