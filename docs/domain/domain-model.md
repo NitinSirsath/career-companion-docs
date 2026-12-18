@@ -498,7 +498,7 @@ Manual status correction therefore does not require AIProcessingResult.
 - `summary` must remain a brief factual derivative, not a copy of the email body.
 - `extractedData` contains validated structured extraction only and must not become a second email/domain store.
 - Error messages must not contain raw email content or model response dumps.
-- Deleting a User should delete associated domain and processing data according to the eventual database deletion policy.
+- Deleting a User deletes all associated domain and processing data by database cascade. The user does it on the Account page ("Delete account", owner, 2026-12-18); their sessions, failed sign-in tries and an invite request with the same email go in the same transaction.
 - AIProcessingResult retention should follow Email retention in MVP; it does not require an independent long-term retention lifecycle.
 - Mails that are not about a job keep only their Gmail IDs, date and decision: subject, sender and error text are cleared when the decision is made, and a daily job deletes them 35 days after they arrived, past the 30-day sync limit, so they are never fetched again (owner, 2026-10-26).
 - A conversation the user deletes keeps the same bare rows, so a sync does not bring it back; its AI reading, steps, history and agenda items are deleted at once. A blocked company (`BlockedSender`, a whole domain; never LinkedIn or a shared mail provider) has its new mail skipped before anything is saved (2026-10-26).
