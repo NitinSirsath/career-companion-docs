@@ -704,6 +704,8 @@ Since 2026-10-26 the app keeps almost nothing of mail that is not about a job: o
 
 Since 2026-11-01 deleting an application also deletes what the user's automation reported for it (links, answers, resume file name, confirmation). Jobs the automation did not apply to, and submissions ignored in "Waiting for a match", have no delete and stay until the account is deleted. A revoked token stays listed with its name and dates.
 
+Since 2026-12-18 the user can delete the account in the app: Account › Delete account (the last section; on phones the last row). A dialog says what is deleted and that it cannot be undone, and asks for the account's email. On Delete account, the account and all its data are deleted at once, NorthList asks Google to cancel its Gmail access, and every device is signed out; the sign-in page then says "Your account and all its data are deleted." Gmail itself is never changed. Writing to the owner stays for people who cannot sign in, and for suspended accounts.
+
 ### 4.7 External service failure isolation
 
 Failure of Gmail or the AI provider should not unnecessarily destroy already persisted Career Companion data. A downstream notification integration is not part of the MVP user flows.
@@ -787,3 +789,4 @@ The document is now considered sufficient as the behavioral foundation for the n
 | 3.1 | 2026-11-22 | UF-02: the guided first run is built (owner decision, approved mock `POSTS-SPACES-mock/northlist.html`): Welcome, Connect Gmail, Install, Alerts, Theme, How it works, Your AI, Done; resumes where the user stopped; existing accounts never see it. It replaces the 15 Nov "no tour" choice. |
 | 3.2 | 2026-11-22 | UF-18 step 8 and UF-21: "Get an invite" on the sign-in page while the beta is full, and the Release invites list on the Admin page (owner decision, approved mock `INVITE-mock/`). |
 | 3.3 | 2026-12-01 | UF-02 steps 3 and 4 and UF-14: alerts per mail (owner decision): one alert per mail that needs the user, from the AI's first read, for mails up to 24 hours old; a tap opens the mail; 3 or more at once come as one "N mails need you" alert; a follow-up alerts on its day at 9 AM; shown alerts close once done; the app drops another account's device when it opens; new iPhone Home Screen words. |
+| 3.4 | 2026-12-18 | §4.6: the user can delete the account and all its data in the app, on the Account page (owner decision). |
