@@ -571,7 +571,7 @@ No label on this page uses an internal pipeline word such as "unmatched" or "pro
 
 - **Overview:** Needs a look, the beta's four numbers, AI calls per day, the five newest accounts, and at the side the Free AI panel (state, waiting mails, money, Try free AI now, Turn off) and a shortcut to Messages. A row about accounts has **Show accounts**, which opens the Accounts tab with only those that need a look.
 - **Accounts:** search by name or email, and the filters All, Needs a look, Suspended and Test, each with its count. A row opens the account at the side (laptops) or on its own page (phones): its state in one line, every fact, **Read waiting mails now**, **Message** and **Suspend…** or **Resume**. The table has no buttons of its own.
-- **Lists:** Release invites (step 8).
+- **Lists:** the core list (step 9) and Release invites (step 8).
 - **Messages:** write a message with a preview of how users will see it, and the last 10 sent (step 7).
 
 **Main flow:**
@@ -584,6 +584,7 @@ No label on this page uses an internal pipeline word such as "unmatched" or "pro
 6. **Resume:** the owner presses Resume on the open account or on the resume request. Everything starts again as before.
 7. **Messages:** the owner writes a short message to everyone or one account, optionally also as a push alert, and presses Send. The last 10 sent are listed, each with Remove (UF-20).
 8. **Release invites** (22 Nov 2026): on the Lists tab, everyone who asked for an invite while the beta was full (UF-21): email, where they heard about NorthList, date; newest first, 10 then Show all. **Copy emails** copies every email, one per line, for the release mail. On phones the same rows are on the Lists tab, with Copy emails at the top.
+9. **Core list** (18 Dec 2026): on the Lists tab, above Release invites, everyone who pressed "Join the core list" in the steps before Google's Gmail screen: email, name, the day they joined; newest first, 10 then Show all. **Copy emails** copies every email, one per line. The owner writes to them himself; the app sends them nothing. On phones the same rows are on the Lists tab, above Release invites, with Copy emails at the top.
 
 **On phones** (owner, 2026-11-18; approved local mock `PHONE-LINEAR-mock/`, screens 13 to 15): the Overview tab shows the four numbers in one line, then Needs a look, the free AI with its money and AI calls per day, all as plain rows. Accounts, Lists and Messages are their own tabs (2026-12-18).
 
